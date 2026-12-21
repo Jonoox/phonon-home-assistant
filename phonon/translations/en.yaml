@@ -9,8 +9,8 @@ configuration:
   language:
     name: Language
     description: >-
-      The language the text is in. Numbers, dates and symbols are spelled out
-      for it, and Home Assistant lists the voices under it.
+      The language the text is in. Numbers, amounts and symbols are spelled
+      out for it, and Home Assistant lists the voices under it.
   quant:
     name: Weights
     description: >-

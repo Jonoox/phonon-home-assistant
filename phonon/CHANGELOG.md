@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0
+
+- Runs the Phonon 0.10.0 server.
+- Ten more languages: Arabic, Finnish, Hindi, Italian, Japanese, Korean,
+  Dutch, Norwegian, Polish and Swedish, each with its Phonon 40m model
+  (gated: set a Hugging Face token) and the voices of the catalog.
+
 ## 0.7.1
 
 - Runs the Phonon 0.7.1 server.
