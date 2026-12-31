@@ -7,9 +7,9 @@ Assistant over the Wyoming protocol.
 ## Setup
 
 1. Set the **Language** to the language your assistant speaks. For English,
-   that is all: the app uses Phonon 31m. For French, German, Spanish or
-   Portuguese it uses that language's Phonon 40m model, which is gated: accept
-   its terms on its Hugging Face page, for example
+   that is all: the app uses Phonon 31m. For the other languages it uses that
+   language's Phonon 40m model, which is gated: accept its terms on its
+   Hugging Face page, for example
    [gradium/phonon-40m-fr](https://huggingface.co/gradium/phonon-40m-fr), and
    set the **Hugging Face token** option.
 2. Start the app. The first start downloads the model and the voices of your
@@ -20,19 +20,25 @@ Assistant over the Wyoming protocol.
    **Phonon** as the text-to-speech engine, and pick a voice. Home Assistant
    lists the model's default voice and the voices of the
    [Phonon voice catalog](https://huggingface.co/gradium/phonon-voices) in your
-   language. The assistant's language must be the app's **Language**.
+   language. With the model of your language, the assistant's language must
+   be the app's **Language**. With a multilingual model, pick a voice that
+   Home Assistant lists under your assistant's language.
 
 ## Options
 
 - **Model.** Leave it empty for the model of your language. Otherwise a Hugging
-  Face repo, such as `gradium/phonon-40m-multilingual` (all five languages in
-  one model), with `@commit` after it to keep the same version when the repo
+  Face repo, such as `gradium/phonon-40m-multilingual` (English, French,
+  German, Spanish and Portuguese in one model; it does not speak the other
+  languages), with `@commit` after it to keep the same version when the repo
   changes. Or a folder under `/share` holding the checkpoint's `config.json`,
   `tokenizer.json`, weights and voices, for a checkpoint that is not on
   Hugging Face.
-- **Language.** The language your assistant speaks: `en`, `fr`, `de`, `es` or
-  `pt`. Numbers, dates and symbols are spelled out for it, and Home Assistant
-  lists the voices under it.
+- **Language.** The language your assistant speaks: `en`, `fr`, `de`, `es`,
+  `pt`, `ar` (Arabic), `fi` (Finnish), `hi` (Hindi), `it` (Italian), `ja`
+  (Japanese), `ko` (Korean), `nl` (Dutch), `no` (Norwegian), `pl` (Polish) or
+  `sv` (Swedish). Numbers, amounts and symbols are spelled out for it, and Home
+  Assistant lists the voices under it. When you edit the options as YAML,
+  quote Norwegian: `language: "no"`.
 - **Weights.** `q8` is the fastest on most CPUs. `q4k` is smaller. `f32` is the
   original weights. The checkpoint must include the file for the one you pick.
 - **Threads.** How many CPU threads to use. `0` uses them all.
